@@ -2,6 +2,8 @@
 
 This directory is the standalone publishing source for the ViMiCOPE interactive demonstration portal.
 
+Live site: <https://drkaiyangzheng.github.io/VIMICOPE-portal/>
+
 - `index.html`: mobile-friendly landing page and the sole QR destination
 - `reports/joint-analysis.html`: joint virus-microbe overview
 - `reports/viral-community.html`: viral-mode demonstration report
