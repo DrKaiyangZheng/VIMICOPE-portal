@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1021">
+  <meta name="description" content="Interactive ViMiCOPE demonstration reports for viral, microbial, and joint community analyses.">
+  <title>ViMiCOPE | Interactive Demonstration Reports</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1021;
+      --card: rgba(30, 41, 59, .78);
+      --card-hover: rgba(39, 52, 75, .92);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --purple: #a78bfa;
+      --pink: #f472b6;
+      --border: rgba(148, 163, 184, .17);
+      --radius: 22px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .36);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, .16), transparent 32rem),
+        radial-gradient(circle at 90% 18%, rgba(167, 139, 250, .14), transparent 30rem),
+        linear-gradient(145deg, #080c19 0%, var(--bg) 45%, #171438 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .shell {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(56, 189, 248, .34);
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, .2), rgba(167, 139, 250, .17));
+      box-shadow: 0 10px 28px rgba(56, 189, 248, .11);
+    }
+
+    .brand-mark svg { width: 24px; height: 24px; }
+
+    .header-note {
+      color: var(--muted);
+      font-size: .83rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      max-width: 870px;
+      padding: clamp(52px, 9vw, 108px) 0 54px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 20px;
+      color: var(--blue);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 26px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1 {
+      max-width: 820px;
+      margin: 0;
+      font-size: clamp(2.55rem, 8.5vw, 5.8rem);
+      font-weight: 850;
+      letter-spacing: -.065em;
+      line-height: .98;
+    }
+
+    h1 span {
+      color: transparent;
+      background: linear-gradient(92deg, var(--blue), var(--purple) 58%, var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .lede {
+      max-width: 690px;
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+    }
+
+    .reports {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      padding: 8px 0 82px;
+    }
+
+    .report-card {
+      position: relative;
+      display: flex;
+      min-height: 280px;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      backdrop-filter: blur(18px);
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+
+    .report-card::after {
+      position: absolute;
+      right: -50px;
+      bottom: -80px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: var(--glow);
+      filter: blur(2px);
+      opacity: .16;
+      content: "";
+      pointer-events: none;
+    }
+
+    .report-card:hover,
+    .report-card:focus-visible {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, .45);
+      background: var(--card-hover);
+      outline: none;
+    }
+
+    .report-card.joint { --glow: var(--purple); }
+    .report-card.viral { --glow: var(--pink); }
+    .report-card.microbial { --glow: var(--blue); }
+
+    .card-kicker {
+      color: var(--muted);
+      font-size: .74rem;
+      font-weight: 750;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 15px 0 10px;
+      font-size: 1.45rem;
+      letter-spacing: -.035em;
+      line-height: 1.18;
+    }
+
+    .card-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .open-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 24px;
+      color: var(--blue);
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .open-label svg { transition: transform .2s ease; }
+    .report-card:hover .open-label svg { transform: translateX(4px); }
+
+    .share {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 56px;
+      padding: clamp(25px, 5vw, 44px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(56, 189, 248, .09), rgba(167, 139, 250, .08));
+    }
+
+    .share h2 { margin-top: 0; }
+    .share p { max-width: 610px; margin: 0; color: var(--muted); }
+
+    .qr {
+      width: 154px;
+      height: 154px;
+      padding: 10px;
+      border-radius: 16px;
+      background: white;
+      object-fit: contain;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 26px 0 38px;
+      border-top: 1px solid var(--border);
+      color: #64748b;
+      font-size: .82rem;
+    }
+
+    @media (max-width: 820px) {
+      .reports { grid-template-columns: 1fr; }
+      .report-card { min-height: 230px; }
+      .share { grid-template-columns: 1fr; }
+      .qr { width: 140px; height: 140px; }
+    }
+
+    @media (max-width: 520px) {
+      .shell { width: min(100% - 28px, 1120px); }
+      header { padding-top: 16px; }
+      .header-note { display: none; }
+      .hero { padding-top: 48px; }
+      h1 { font-size: clamp(2.7rem, 15vw, 4rem); }
+      .reports { padding-bottom: 58px; }
+      .report-card { padding: 23px; }
+      footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand" aria-label="ViMiCOPE">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 3c7 4 5 14 12 18M18 3C11 7 13 17 6 21M8.6 6.7h6.8M7.4 11h9.2M7.4 15h9.2M8.6 19.3h6.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </span>
+        ViMiCOPE
+      </div>
+      <div class="header-note">Interactive demonstration</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">Viral &amp; microbial community profiling</div>
+        <h1>Explore communities from <span>three perspectives.</span></h1>
+        <p class="lede">A unified collection of interactive ViMiCOPE demonstration reports. Open any view to explore abundance, activity, diversity, function, and virus–microbe connections.</p>
+      </section>
+
+      <section class="reports" aria-label="Interactive reports">
+        <a class="report-card joint" href="reports/joint-analysis.html">
+          <span class="card-kicker">Integrated view</span>
+          <h2>Virus–Microbe Joint Analysis</h2>
+          <p class="card-copy">Explore protein-family sharing, ecological states, activity, status, and functional patterns across viral and microbial communities.</p>
+          <span class="open-label">Open report
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true"><path d="M3 8.5h10M9 4l4.5 4.5L9 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+
+        <a class="report-card viral" href="reports/viral-community.html">
+          <span class="card-kicker">Viral mode</span>
+          <h2>Viral Community Report</h2>
+          <p class="card-copy">Inspect viral abundance, transcriptional activity, virion status, macrodiversity, microdiversity, and COG-based functions.</p>
+          <span class="open-label">Open report
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true"><path d="M3 8.5h10M9 4l4.5 4.5L9 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+
+        <a class="report-card microbial" href="reports/microbial-community.html">
+          <span class="card-kicker">Microbial mode</span>
+          <h2>Microbial Community Report</h2>
+          <p class="card-copy">Explore microbial abundance, transcriptional activity, diversity patterns, ecological states, and functional profiles.</p>
+          <span class="open-label">Open report
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true"><path d="M3 8.5h10M9 4l4.5 4.5L9 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </section>
+
+      <section class="share" aria-labelledby="share-title">
+        <div>
+          <h2 id="share-title">Open the portal on your phone</h2>
+          <p>Scan this single QR code in WeChat or any camera app. It always opens this report portal, where all three interactive views are available.</p>
+        </div>
+        <img class="qr" src="assets/vimicope-portal-qr.png" alt="QR code for the ViMiCOPE report portal" width="154" height="154">
+      </section>
+    </main>
+
+    <footer>
+      <span>ViMiCOPE — VIral and Microbial COmmunity Profiling Engine</span>
+      <span>Demonstration reports</span>
+    </footer>
+  </div>
+</body>
+</html>
